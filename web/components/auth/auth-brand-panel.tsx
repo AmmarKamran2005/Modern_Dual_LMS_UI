@@ -9,7 +9,7 @@ const stats = [
 
 export function AuthBrandPanel() {
   return (
-    <div className="relative hidden overflow-hidden bg-sidebar lg:flex lg:flex-col lg:justify-between lg:p-12">
+    <div className="relative hidden overflow-hidden bg-[#0a0f1f] lg:flex lg:flex-col lg:justify-between lg:p-12">
       {/* Decorative gradient mesh */}
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute -left-24 -top-24 h-96 w-96 rounded-full bg-primary/30 blur-3xl" />

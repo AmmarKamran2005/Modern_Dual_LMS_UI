@@ -17,7 +17,7 @@ export const mockUser: MockUser = {
   email: "bilal@edusphere.pk",
   role: "owner",
   roleLabel: "Owner & Director",
-  organization: "Falcon Education Network",
+  organization: "Falcon Model College",
   avatar: "https://api.dicebear.com/9.x/initials/svg?seed=Bilal%20Ahmed",
 };
 

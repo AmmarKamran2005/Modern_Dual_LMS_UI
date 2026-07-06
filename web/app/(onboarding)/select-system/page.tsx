@@ -9,12 +9,11 @@ import {
   CalendarCheck,
   FileText,
   Building2,
-  Bus,
   ClipboardList,
+  Info,
 } from "lucide-react";
 
 import { Card } from "@/components/ui/card";
-import { mockUser } from "@/lib/mock-data";
 import type { Mode } from "@/lib/types";
 
 const systems: {
@@ -26,9 +25,21 @@ const systems: {
   features: { icon: typeof Users; label: string }[];
 }[] = [
   {
+    mode: "school",
+    title: "School / College",
+    subtitle: "Classes & sections, result cards, timetable, transport",
+    icon: School,
+    gradient: "from-info to-cyan-500",
+    features: [
+      { icon: Building2, label: "Classes & sections" },
+      { icon: FileText, label: "Exams & result cards" },
+      { icon: CalendarCheck, label: "Attendance & timetable" },
+    ],
+  },
+  {
     mode: "coaching",
-    title: "Coaching / Academy",
-    subtitle: "Batch-centric — admissions CRM, mock tests, multi-branch",
+    title: "Coaching Academy",
+    subtitle: "Batches, entry-test prep, mock exams",
     icon: GraduationCap,
     gradient: "from-primary to-violet-500",
     features: [
@@ -37,37 +48,29 @@ const systems: {
       { icon: CalendarCheck, label: "Attendance & fees" },
     ],
   },
-  {
-    mode: "school",
-    title: "School / College",
-    subtitle: "Class & section based — result cards, timetable, campuses",
-    icon: School,
-    gradient: "from-info to-cyan-500",
-    features: [
-      { icon: Building2, label: "Classes & sections" },
-      { icon: FileText, label: "Exams & result cards" },
-      { icon: Bus, label: "Transport & library" },
-    ],
-  },
 ];
 
-export default function SelectSystemPage() {
+export default function SetupSystemPage() {
   const router = useRouter();
 
   const choose = (mode: Mode) => {
     window.localStorage.setItem("edusphere:mode", mode);
+    window.localStorage.setItem("edusphere:setup", "1");
     router.push(`/onboarding?mode=${mode}`);
   };
 
   return (
     <div className="mx-auto max-w-3xl space-y-8 text-center">
       <div className="space-y-2">
+        <p className="text-xs font-semibold uppercase tracking-widest text-primary">
+          One-time setup · Step 1 of 2
+        </p>
         <h1 className="text-3xl font-semibold tracking-tight">
-          Welcome back, {mockUser.name.split(" ")[0]}
+          What does your institute run?
         </h1>
         <p className="text-muted-foreground">
-          Which system would you like to work in today? You can switch anytime
-          from the top bar.
+          Your system is configured for one institute. Pick the model that
+          matches how you operate.
         </p>
       </div>
 
@@ -104,7 +107,7 @@ export default function SelectSystemPage() {
               </ul>
 
               <div className="mt-5 flex items-center gap-1.5 text-sm font-medium text-primary">
-                Enter workspace
+                Set up this system
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </div>
             </Card>
@@ -112,12 +115,11 @@ export default function SelectSystemPage() {
         })}
       </div>
 
-      <button
-        onClick={() => router.push("/dashboard")}
-        className="text-sm text-muted-foreground hover:text-foreground hover:underline"
-      >
-        Skip — take me to the dashboard
-      </button>
+      <p className="mx-auto flex max-w-md items-start gap-2 text-left text-xs text-muted-foreground">
+        <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+        This choice is institute-specific and applies to your whole system. It
+        can only be changed later from Settings by the owner.
+      </p>
     </div>
   );
 }

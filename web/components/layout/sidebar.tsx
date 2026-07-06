@@ -1,5 +1,5 @@
 import { Logo } from "@/components/layout/logo";
-import { ModeSwitcher } from "@/components/layout/mode-switcher";
+import { InstituteBadge } from "@/components/layout/institute-badge";
 import { SidebarNav } from "@/components/layout/sidebar-nav";
 
 export function Sidebar() {
@@ -9,7 +9,7 @@ export function Sidebar() {
         <Logo />
       </div>
       <div className="px-3 pt-4">
-        <ModeSwitcher />
+        <InstituteBadge />
       </div>
       <div className="min-h-0 flex-1">
         <SidebarNav />

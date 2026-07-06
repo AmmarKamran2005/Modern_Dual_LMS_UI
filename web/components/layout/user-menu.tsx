@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import {
-  CreditCard,
   LogOut,
   Settings,
   User,
@@ -71,11 +70,6 @@ export function UserMenu() {
         <DropdownMenuItem asChild>
           <Link href="/settings">
             <Settings /> Settings
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link href="/settings/billing">
-            <CreditCard /> Billing & Plan
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>

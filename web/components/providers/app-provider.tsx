@@ -13,7 +13,7 @@ interface AppContextValue {
 const AppContext = React.createContext<AppContextValue | null>(null);
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
-  const [mode, setModeState] = React.useState<Mode>("coaching");
+  const [mode, setModeState] = React.useState<Mode>("school");
   const [commandOpen, setCommandOpen] = React.useState(false);
 
   const setMode = React.useCallback((next: Mode) => {

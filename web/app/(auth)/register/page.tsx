@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Loader2, GraduationCap, School, Building2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,24 +16,16 @@ import {
   PasswordStrength,
 } from "@/components/auth/password-input";
 import { SocialButtons } from "@/components/auth/social-buttons";
-import { cn } from "@/lib/utils";
 
 const schema = z.object({
   name: z.string().min(2, "Enter your full name"),
-  organization: z.string().min(2, "Enter your organization name"),
+  institute: z.string().min(2, "Enter your institute name"),
   email: z.string().email("Enter a valid email"),
   phone: z.string().min(10, "Enter a valid phone number"),
   password: z.string().min(8, "At least 8 characters"),
-  model: z.enum(["coaching", "school", "both"]),
 });
 
 type FormValues = z.infer<typeof schema>;
-
-const models = [
-  { value: "coaching", label: "Coaching", icon: GraduationCap },
-  { value: "school", label: "School", icon: School },
-  { value: "both", label: "Both", icon: Building2 },
-] as const;
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -43,15 +35,10 @@ export default function RegisterPage() {
     register,
     handleSubmit,
     watch,
-    setValue,
     formState: { errors },
-  } = useForm<FormValues>({
-    resolver: zodResolver(schema),
-    defaultValues: { model: "coaching" },
-  });
+  } = useForm<FormValues>({ resolver: zodResolver(schema) });
 
   const password = watch("password") ?? "";
-  const model = watch("model");
 
   const onSubmit = (_v: FormValues) => {
     setLoading(true);
@@ -62,10 +49,10 @@ export default function RegisterPage() {
     <div className="space-y-5">
       <div className="space-y-2">
         <h1 className="text-2xl font-semibold tracking-tight">
-          Create your account
+          Set up your institute
         </h1>
         <p className="text-sm text-muted-foreground">
-          14-day free trial · No credit card required.
+          Create the owner account for your institute's management system.
         </p>
       </div>
 
@@ -96,25 +83,23 @@ export default function RegisterPage() {
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="organization">Organization name</Label>
+          <Label htmlFor="institute">Institute name</Label>
           <Input
-            id="organization"
-            placeholder="Falcon Education Network"
-            {...register("organization")}
+            id="institute"
+            placeholder="Falcon Model College"
+            {...register("institute")}
           />
-          {errors.organization && (
-            <p className="text-xs text-destructive">
-              {errors.organization.message}
-            </p>
+          {errors.institute && (
+            <p className="text-xs text-destructive">{errors.institute.message}</p>
           )}
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="email">Work email</Label>
+          <Label htmlFor="email">Email</Label>
           <Input
             id="email"
             type="email"
-            placeholder="you@academy.pk"
+            placeholder="you@institute.edu.pk"
             {...register("email")}
           />
           {errors.email && (
@@ -134,32 +119,6 @@ export default function RegisterPage() {
           ) : (
             <PasswordStrength value={password} />
           )}
-        </div>
-
-        <div className="space-y-2">
-          <Label>What do you run?</Label>
-          <div className="grid grid-cols-3 gap-2">
-            {models.map((m) => {
-              const Icon = m.icon;
-              const active = model === m.value;
-              return (
-                <button
-                  key={m.value}
-                  type="button"
-                  onClick={() => setValue("model", m.value)}
-                  className={cn(
-                    "flex flex-col items-center gap-1.5 rounded-lg border p-3 text-xs font-medium transition-all",
-                    active
-                      ? "border-primary bg-primary/5 text-primary shadow-sm"
-                      : "border-input text-muted-foreground hover:border-primary/40"
-                  )}
-                >
-                  <Icon className="h-5 w-5" />
-                  {m.label}
-                </button>
-              );
-            })}
-          </div>
         </div>
 
         <Button type="submit" className="w-full" disabled={loading}>

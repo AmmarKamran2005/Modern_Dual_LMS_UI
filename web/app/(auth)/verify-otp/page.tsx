@@ -22,7 +22,10 @@ export default function VerifyOtpPage() {
 
   const verify = () => {
     setLoading(true);
-    setTimeout(() => router.push("/select-system"), 900);
+    setTimeout(() => {
+      const configured = window.localStorage.getItem("edusphere:setup");
+      router.push(configured ? "/dashboard" : "/select-system");
+    }, 900);
   };
 
   return (

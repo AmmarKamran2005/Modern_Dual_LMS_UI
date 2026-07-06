@@ -37,7 +37,11 @@ export default function LoginPage() {
 
   const onSubmit = (_values: FormValues) => {
     setLoading(true);
-    setTimeout(() => router.push("/select-system"), 900);
+    setTimeout(() => {
+      // One-time setup: go straight to the dashboard once configured.
+      const configured = window.localStorage.getItem("edusphere:setup");
+      router.push(configured ? "/dashboard" : "/select-system");
+    }, 900);
   };
 
   return (
