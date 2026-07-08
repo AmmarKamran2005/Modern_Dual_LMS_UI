@@ -428,9 +428,14 @@ export function AdmissionsAdmin() {
                               </Button>
                             )}
                             {a.status === "enrolled" && (
-                              <Button size="sm" variant="outline" className="gap-1">
-                                <Printer className="h-3.5 w-3.5" /> Print ID card
-                              </Button>
+                              <>
+                                <Button size="sm" variant="outline" className="gap-1">
+                                  <Printer className="h-3.5 w-3.5" /> Print ID card
+                                </Button>
+                                <Button size="sm" variant="ghost" className="gap-1 text-muted-foreground">
+                                  <Ticket className="h-3.5 w-3.5" /> Resend portal credentials
+                                </Button>
+                              </>
                             )}
                           </div>
                         </TableCell>
@@ -446,6 +451,11 @@ export function AdmissionsAdmin() {
                   )}
                 </TableBody>
               </Table>
+              <p className="mt-3 text-xs text-muted-foreground">
+                On enrollment, student & parent portal accounts are created
+                automatically and credentials are sent to the guardian's
+                WhatsApp. Manage them in Settings → Portal Accounts.
+              </p>
             </CardContent>
           </Card>
         </TabsContent>

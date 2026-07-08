@@ -77,9 +77,26 @@ export function UserMenu() {
             <LifeBuoy /> Help Center
           </Link>
         </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuLabel>Preview portals</DropdownMenuLabel>
+        <DropdownMenuItem asChild>
+          <Link href="/portal/student">
+            <Users /> Student Portal
+          </Link>
+        </DropdownMenuItem>
         <DropdownMenuItem asChild>
           <Link href="/portal/parent">
-            <Users /> View Parent Portal
+            <Users /> Parent Portal
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link href="/portal/teacher">
+            <Users /> Teacher Portal
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link href="/portal/frontdesk">
+            <Users /> Front Desk Portal
           </Link>
         </DropdownMenuItem>
         <DropdownMenuSeparator />

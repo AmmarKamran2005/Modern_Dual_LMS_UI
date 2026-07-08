@@ -1,7 +1,9 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import {
+  LogOut,
   CalendarCheck,
   Wallet,
   FileText,
@@ -67,6 +69,7 @@ export function ParentPortal() {
           <p className="text-sm text-muted-foreground">Parent Portal</p>
           <h1 className="text-2xl font-semibold tracking-tight">Welcome, Mr. Bilal</h1>
         </div>
+        <div className="flex items-center gap-2">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline" className="h-12 gap-3 px-3">
@@ -91,6 +94,12 @@ export function ParentPortal() {
             ))}
           </DropdownMenuContent>
         </DropdownMenu>
+        <Button variant="outline" size="icon" asChild aria-label="Logout" className="h-12 w-12">
+          <Link href="/portal/login">
+            <LogOut className="h-4 w-4" />
+          </Link>
+        </Button>
+        </div>
       </div>
 
       {/* Alert cards */}

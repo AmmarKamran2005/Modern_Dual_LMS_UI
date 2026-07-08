@@ -10,8 +10,19 @@ import {
   Plus,
   GraduationCap,
   School,
+  KeyRound,
+  Send,
+  Ban,
   type LucideIcon,
 } from "lucide-react";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
 import { PageHeader } from "@/components/shared/page-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -24,12 +35,13 @@ import { useApp } from "@/components/providers/app-provider";
 import { cn } from "@/lib/utils";
 import { INSTITUTE } from "@/lib/institute";
 
-type Section = "institute" | "sessions" | "roles" | "integrations" | "system";
+type Section = "institute" | "sessions" | "roles" | "accounts" | "integrations" | "system";
 
 const nav: { id: Section; label: string; icon: LucideIcon }[] = [
   { id: "institute", label: "Institute Profile", icon: Building2 },
   { id: "sessions", label: "Academic Sessions", icon: CalendarRange },
   { id: "roles", label: "Roles & Permissions", icon: ShieldCheck },
+  { id: "accounts", label: "Portal Accounts", icon: KeyRound },
   { id: "integrations", label: "Integrations", icon: Plug },
   { id: "system", label: "System Type", icon: GraduationCap },
 ];
@@ -86,6 +98,7 @@ export function SettingsView() {
           {section === "institute" && <InstituteSection />}
           {section === "sessions" && <SessionsSection />}
           {section === "roles" && <RolesSection />}
+          {section === "accounts" && <AccountsSection />}
           {section === "integrations" && <IntegrationsSection />}
           {section === "system" && <SystemSection />}
         </div>
@@ -174,6 +187,99 @@ function RolesSection() {
         ))}
       </CardContent>
     </Card>
+  );
+}
+
+function AccountsSection() {
+  const accounts = [
+    { user: "Hamza Bilal", role: "Student", username: "FCM-26-101", status: "Active", last: "Today, 8:12 AM" },
+    { user: "Bilal Ahmed (Guardian)", role: "Parent", username: "+92 300 1112233", status: "Active", last: "Yesterday" },
+    { user: "Areeba Siddiqui", role: "Student", username: "FCM-26-113", status: "Pending first login", last: "—" },
+    { user: "Dr. Naveed Akhtar", role: "Teacher", username: "T-201", status: "Active", last: "Today, 7:55 AM" },
+    { user: "Sana Javed", role: "Front Desk", username: "FD-01", status: "Active", last: "Today, 8:30 AM" },
+    { user: "Rayyan Ahmed", role: "Student", username: "FCM-25-089", status: "Disabled", last: "12 Mar 2026" },
+  ];
+  return (
+    <div className="space-y-4">
+      {/* provisioning explainer */}
+      <Card>
+        <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+            <KeyRound className="h-5 w-5" />
+          </span>
+          <div className="text-sm">
+            <p className="font-medium">How portal access is issued</p>
+            <p className="text-xs text-muted-foreground">
+              On enrollment the system auto-creates a <b>student</b> account (roll
+              number) and a linked <b>parent</b> account (registered mobile). A
+              temporary password is sent via WhatsApp/SMS; first login forces a
+              password change. Staff accounts are created by the owner from Roles.
+            </p>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader className="flex-row items-center justify-between space-y-0">
+          <CardTitle className="text-base">Portal accounts</CardTitle>
+          <Button size="sm" variant="outline" className="gap-1.5">
+            <Send className="h-3.5 w-3.5" /> Resend all pending credentials
+          </Button>
+        </CardHeader>
+        <CardContent>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>User</TableHead>
+                <TableHead>Role</TableHead>
+                <TableHead>Username</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>Last Login</TableHead>
+                <TableHead className="text-right">Actions</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {accounts.map((a) => (
+                <TableRow key={a.username}>
+                  <TableCell className="font-medium">{a.user}</TableCell>
+                  <TableCell>
+                    <Badge variant="secondary">{a.role}</Badge>
+                  </TableCell>
+                  <TableCell className="font-mono text-xs">{a.username}</TableCell>
+                  <TableCell>
+                    <Badge
+                      variant={
+                        a.status === "Active"
+                          ? "success"
+                          : a.status === "Disabled"
+                            ? "danger"
+                            : "warning"
+                      }
+                    >
+                      {a.status}
+                    </Badge>
+                  </TableCell>
+                  <TableCell className="text-xs text-muted-foreground">{a.last}</TableCell>
+                  <TableCell className="text-right">
+                    <div className="flex justify-end gap-1">
+                      <Button size="sm" variant="ghost" className="h-7 gap-1 px-2 text-xs">
+                        <KeyRound className="h-3 w-3" /> Reset
+                      </Button>
+                      <Button size="sm" variant="ghost" className="h-7 gap-1 px-2 text-xs">
+                        <Send className="h-3 w-3" /> Resend
+                      </Button>
+                      <Button size="sm" variant="ghost" className="h-7 gap-1 px-2 text-xs text-destructive hover:text-destructive">
+                        <Ban className="h-3 w-3" />
+                      </Button>
+                    </div>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </CardContent>
+      </Card>
+    </div>
   );
 }
 

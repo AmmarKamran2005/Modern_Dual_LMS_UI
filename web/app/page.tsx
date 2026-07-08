@@ -44,7 +44,7 @@ export default function InstituteHomePage() {
               <Link href="/apply/status">Track Application</Link>
             </Button>
             <Button variant="outline" size="sm" asChild>
-              <Link href="/login">Portal Login</Link>
+              <Link href="/portal/login">Portal Login</Link>
             </Button>
           </div>
         </nav>
@@ -221,7 +221,8 @@ export default function InstituteHomePage() {
           <div className="space-y-2 text-sm">
             <Link href="/apply" className="block text-primary hover:underline">Apply for admission</Link>
             <Link href="/apply/status" className="block text-primary hover:underline">Track application</Link>
-            <Link href="/login" className="block text-primary hover:underline">Staff / student portal</Link>
+            <Link href="/portal/login" className="block text-primary hover:underline">Student / parent / teacher portal</Link>
+            <Link href="/login" className="block text-primary hover:underline">Admin login</Link>
           </div>
         </div>
         <p className="mt-10 border-t pt-6 text-center text-xs text-muted-foreground">
